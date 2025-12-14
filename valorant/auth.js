@@ -342,6 +342,9 @@ export const redeemCookies = async (id, cookies) => {
     let rateLimit = isRateLimited("auth.riotgames.com");
     if(rateLimit) return {success: false, rateLimit: rateLimit};
 
+    // Sanitize cookies: remove newlines, carriage returns, and trim whitespace
+    cookies = cookies.replace(/[\r\n]+/g, '').trim();
+
     const req = await fetch("https://auth.riotgames.com/authorize?redirect_uri=https%3A%2F%2Fplayvalorant.com%2Fopt_in&client_id=play-valorant-web-prod&response_type=token%20id_token&scope=account%20openid&nonce=1", {
         headers: {
             'user-agent': await getUserAgent(),
