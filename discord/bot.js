@@ -925,6 +925,14 @@ client.on("interactionCreate", async (interaction) => {
                     break;
                 }
                 case "login": {
+                    // Tạm thời vô hiệu hóa /login - hướng dẫn dùng /cookies thay thế
+                    await interaction.reply({
+                        embeds: [basicEmbed("Login bth làm khó quá toàn lỗi :( dùng /cookie đi")],
+                        ephemeral: true
+                    });
+                    break;
+
+                    /* Code cũ - tạm thời comment để có thể khôi phục sau
                     await defer(interaction, true);
 
                     const json = readUserJson(interaction.user.id);
@@ -940,6 +948,7 @@ client.on("interactionCreate", async (interaction) => {
                     await loginUsernamePassword(interaction, username, password);
 
                     break;
+                    */
                 }
                 case "2fa": {
                     if (!valorantUser || !valorantUser.auth || !valorantUser.auth.waiting2FA) return await interaction.reply({
